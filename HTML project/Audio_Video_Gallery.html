@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--head of the page-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio - Visual Gallery</title>
+     <style>
+        body {
+            background-color: #000;
+            margin: 0;
+            padding: 20px;
+        }
+
+        #background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            transition: none;
+        }
+
+        .green-info {
+            font-family: 'Century Gothic';
+            font-size: 20px;
+            color: rgb(79, 216, 150);
+        }
+
+        .red-header {
+            font-family: 'Candara';
+            font-size: 19px;
+            color: rgb(203, 29, 75);
+        }
+
+        .blue-box {
+            background-color: powderblue;
+        }
+
+        #main-title {
+            font-family: 'Century Gothic'; 
+            color: rgb(220, 155, 14); 
+            font-size: 40px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        embed, iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            display: block;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            embed, iframe {
+                height: 250px;
+            }
+            #main-title {
+                font-size: 28px;
+            }
+            body {
+                padding: 12px;
+                background-size: cover;
+            }
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            margin: -20px -20px 20px -20px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Century Gothic', Arial, sans-serif;
+        }
+
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-link {
+            display: block;
+            color: white;
+            padding: 16px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-link:hover {
+            background-color: rgb(79, 216, 150);
+            color: black;
+            opacity: 0.85;
+        }
+
+        .nav-list > li {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(25, 42, 86, 0.95);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-list > li:hover .dropdown-content,
+        .nav-list > li:focus-within .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<!--body of page-->
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="test1.html" class="nav-link">Home</a></li>
+            
+            <!-- DROPDOWN LIST -->
+            <li>
+                <a href="test1.html#about" class="nav-link">About Neon-5 &#9662;</a>
+                <div class="dropdown-content">
+                    <!-- These links connect to your existing <a name="..."> tags -->
+                    <a href="test1.html#about">Vacation Spot</a>
+                    <a href="test1.html#climate">Weather & Atmosphere</a>
+                </div>
+            </li>
+            
+            <li><a href="Audio_Video_Gallery.html" class="nav-link">Gallery</a></li>
+
+            <li><a href="booking page.html" class="nav-link">Booking</a></li>
+            <li><a href="lab 11.html" class="nav-link">Check Your Fitness</a></li>
+        </ul>
+    </nav>
+    <div id="background-container"></div>
+    <div id="main-title"><u><b> Audio - Visual Gallery </b></u></div>
+    <p class="red-header"><b><u>System Audio Log:</u></b></p>
+    <p class="blue-box">
+        <a href="Scary_Sounds_Of_Space_Part_-_2_256KBPS.webm" target="_blank">Click here to play the Lumina Ambient Audio</a>
+    </p>
+
+    <p class="red-header"><b><u>Visual Tour (Embed):</u></b></p>
+    <embed src="4k_video_ultra_hd_solar_system_space_travel_in_sun_moon_and_mars_earth_480p.mp4" type="video/mp4" title="Lumina System Tour">
+    <br>
+
+    <p class="red-header"><b><u>Intergalactic Database :</u></b></p>
+    <iframe src="https://en.wikipedia.org/wiki/Nebula" title="Nebula Database"></iframe>
+    <br><br>
+
+    <a name="contact"></a>
+    <br>
+    <a style="display:inline-block; background:rgba(9, 23, 44, 0.88); color:rgb(220, 155, 14); font-family:'Century Gothic', Arial, sans-serif; font-weight:bold; letter-spacing:0.4px; text-decoration:none; padding:10px 18px; border-radius:999px; border:1px solid rgb(79, 216, 150); box-shadow:0 0 14px rgba(79,216,150,0.25), inset 0 0 10px rgba(255,255,255,0.05);" href="mailto:booking@neon5.com">Email us to book tickets</a>
+    <h6 style="margin-top:10px; color:powderblue; font-family:'Century Gothic', Arial, sans-serif; letter-spacing:0.5px;"><small>© Copyright 2024 Intergalactic Travel Agency</small></h6>
+    <script>
+        const images = [
+            'url("visual_heat/image1.jpg")',
+            'url("visual_heat/image2.jpg")'
+        ];
+
+        let currentIndex = 0;
+        const bgContainer = document.getElementById("background-container");
+
+        bgContainer.style.backgroundImage = images[0];
+
+        function swapBackground() {
+            currentIndex = (currentIndex + 1) % images.length;
+            bgContainer.style.backgroundImage = images[currentIndex];
+        }
+
+        setInterval(swapBackground, 200);
+    </script>
+</body>
+</html>

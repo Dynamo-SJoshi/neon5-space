@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIF Background Effect</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #000; /* Fallback color */
+        }
+
+        /* This container handles the full-screen flashing background */
+        #background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1; 
+            transition: none; /* Keeps the instant "snap" between frames */
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            margin: 0 0 20px 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Century Gothic', Arial, sans-serif;
+        }
+
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-list > li { position: relative; }
+
+        .nav-link {
+            display: block;
+            color: white;
+            padding: 16px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-link:hover, .dropdown-content a:hover {
+            background-color: rgb(79, 216, 150);
+            color: black;
+            opacity: 0.85;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(25, 42, 86, 0.95);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-list > li:hover .dropdown-content,
+        .nav-list > li:focus-within .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="#" class="nav-link">Home</a></li>
+            <li>
+                <a href="#about" class="nav-link">About Neon-5 ▼</a>
+                <div class="dropdown-content">
+                    <a href="#about">Vacation Spot</a>
+                    <a href="#climate">Weather & Atmosphere</a>
+                </div>
+            </li>
+            <li><a href="Audio_Video_Gallery.html" class="nav-link">Gallery</a></li>
+            <li><a href="booking page.html" class="nav-link">Booking</a></li>
+            <li><a href="lab 12.html" class="nav-link">Check Your Fitness</a></li>
+        </ul>
+    </nav>
+
+    <div id="background-container"></div>
+
+    <script>
+        // --- ADD YOUR IMAGES HERE ---
+        // Make sure these names match the files in your folder
+        const images = [
+            'url("image1.jpg")', 
+            'url("image2.jpg")'
+        ];
+
+        let currentIndex = 0;
+        const bgContainer = document.getElementById('background-container');
+
+        // Set the very first frame so the screen isn't blank on load
+        bgContainer.style.backgroundImage = images[0];
+
+        // The function that actually swaps the image
+        function swapBackground() {
+            currentIndex = (currentIndex + 1) % images.length;
+            bgContainer.style.backgroundImage = images[currentIndex];
+        }
+
+        // Start the infinite loop locked at 200 milliseconds
+        setInterval(swapBackground, 200);
+
+    </script>
+</body>
+</html>

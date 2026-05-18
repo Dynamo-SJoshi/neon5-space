@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Flight Medical Scan | Planet Neon-5</title>
+    
+    <style>
+        body {
+            background-image: url('spacebg.jpg');
+            background-size: cover; 
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Century Gothic', Arial, sans-serif;
+            color: white;
+        }
+
+        .site-navbar {
+            background-color: rgba(0, 0, 0, 0.88);
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Century Gothic', Arial, sans-serif;
+        }
+
+        .site-nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .site-nav-link {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-weight: bold;
+        }
+
+        .site-nav-link:hover,
+        .site-nav-link:focus {
+            background-color: rgb(79, 216, 150);
+            color: black;
+        }
+
+        .main-title {
+            background-color: cadetblue;
+            padding: 15px;
+            margin: 20px 0 10px 0;
+            text-align: center;
+            color: black;
+        }
+
+        .return-link-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .return-link {
+            color: rgb(220, 155, 14);
+            font-size: 18px;
+            text-decoration: none;
+            font-weight: bold;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+
+        .return-link:hover {
+            color: rgb(79, 216, 150);
+        }
+
+        .sub-title {
+            background-color: powderblue;
+            padding: 10px;
+            text-align: center;
+            color: black;
+            margin: 0 10%;
+            border-radius: 5px;
+        }
+
+        .scanner-container {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 2px solid powderblue;
+            border-radius: 10px;
+            padding: 30px;
+            width: 50%;
+            margin: 30px auto; 
+            text-align: center;
+        }
+
+        .scan-btn {
+            background-color: rgb(79, 216, 150);
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .scan-btn:hover {
+            background-color: rgb(220, 155, 14);
+            color: white;
+        }
+
+        #result-display {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: powderblue;
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            margin: 0 0 20px 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Century Gothic', Arial, sans-serif;
+        }
+
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-list > li { position: relative; }
+
+        .nav-link {
+            display: block;
+            color: white;
+            padding: 16px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-link:visited { color: rgb(220, 220, 255); }
+
+        .nav-link:hover, .dropdown-content a:hover {
+            background-color: rgb(79, 216, 150);
+            color: black;
+            opacity: 0.85;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(25, 42, 86, 0.95);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-list > li:hover .dropdown-content,
+        .nav-list > li:focus-within .dropdown-content {
+            display: block;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .copyright {
+            margin: 0;
+            color: #ccc;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="test1.html" class="nav-link">Home</a></li>
+            
+            <!-- DROPDOWN LIST -->
+            <li>
+                <a href="test1.html#about" class="nav-link">About Neon-5 &#9662;</a>
+                <div class="dropdown-content">
+                    <!-- These links connect to your existing <a name="..."> tags -->
+                    <a href="test1.html#about">Vacation Spot</a>
+                    <a href="test1.html#climate">Weather & Atmosphere</a>
+                </div>
+            </li>
+            
+            <li><a href="Audio_Video_Gallery.html" class="nav-link">Gallery</a></li>
+
+            <li><a href="booking page.html" class="nav-link">Booking</a></li>
+            <li><a href="lab 11.html" class="nav-link">Check Your Fitness</a></li>
+        </ul>
+    </nav>
+
+    <h1 class="main-title">Zero-G Pre-Flight Medical Scan</h1>
+    
+
+
+    <h2 class="sub-title">Calculate Your Space Suit Requirements</h2>
+
+    <div class="scanner-container">
+        <p>Before traveling to Planet Neon-5, all passengers must submit their Earth-gravity metrics so we can calibrate your spacesuit's localized gravity field.</p>
+        
+        <button class="scan-btn" onclick="runMedicalScan()">Initialize Medical Scan</button>
+
+        <div id="result-display"></div>
+    </div>
+
+    <div class="footer">
+    <a style="display:inline-block; background:rgba(9, 23, 44, 0.88); color:rgb(220, 155, 14); font-family:'Century Gothic', Arial, sans-serif; font-weight:bold; letter-spacing:0.4px; text-decoration:none; padding:10px 18px; border-radius:999px; border:1px solid rgb(79, 216, 150); box-shadow:0 0 14px rgba(79,216,150,0.25), inset 0 0 10px rgba(255,255,255,0.05);" href="mailto:booking@neon5.com">Email us to book tickets</a>
+    <h6 style="margin-top:10px; color:powderblue; font-family:'Century Gothic', Arial, sans-serif; letter-spacing:0.5px;"><small>© Copyright 2024 Intergalactic Travel Agency</small></h6>    </div>
+
+    <script>
+        function runMedicalScan() {
+            let heightStr = prompt("Please enter your height in METERS (m) (For example: 1.75):");
+            let weightStr = prompt("Please enter your weight in KILOGRAMS (kg):");
+
+            let weight = parseFloat(weightStr);
+            let height = parseFloat(heightStr);
+
+            if (isNaN(weight) || isNaN(height) || height <= 0 || weight <= 0) {
+                alert("Error: Invalid data entered. Please enter valid numbers.");
+                return;
+            }
+
+            let bmi = weight / (height * height);
+            let diagnosis = "<strong>Scan Complete.</strong><br>Calculated Earth BMI: " + bmi.toFixed(1) + "<br><br>";
+
+            if (bmi >= 30) {
+                diagnosis += "Your weight is considered to be unhealthy.";
+            } else if (bmi >= 25) {
+                diagnosis += "You are currently considered to be overweight.";
+            } else if (bmi >= 18.5) {
+                diagnosis += "Your weight is considered normal and healthy.";
+            } else {
+                diagnosis += "You are considered underweight.";
+            }
+
+            document.getElementById("result-display").innerHTML = diagnosis;
+        }
+    </script>
+
+</body>
+</html>

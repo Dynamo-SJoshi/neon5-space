@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon-5 Trip Finance Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                url("spacebg.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            color: #f4f8ff;
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            font-family: 'Century Gothic', Arial, sans-serif;
+            margin: -8px -8px 20px -8px;
+            padding: 0;
+        }
+
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-list > li {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            color: white;
+            padding: 16px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-link:visited { color: rgb(220, 220, 255); }
+
+        .nav-link:hover, .dropdown-content a:hover {
+            background-color: rgb(79, 216, 150);
+            color: black;
+            opacity: 0.85;
+        }
+
+        .nav-link:focus, .dropdown-content a:focus {
+            outline: 3px solid rgb(220, 155, 14);
+            background-color: #333;
+            color: white;
+        }
+
+        .nav-link:active, .dropdown-content a:active {
+            background-color: rgb(203, 29, 75);
+            color: white;
+            transform: translateY(2px);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(25, 42, 86, 0.95);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-list > li:hover .dropdown-content,
+        .nav-list > li:focus-within .dropdown-content {
+            display: block;
+        }
+
+        .page-shell {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 48px 20px 56px;
+        }
+
+        .hero-block {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .hero-block h1 {
+            margin-bottom: 10px;
+            color: #03baba;
+            font-size: 2.4rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-block p {
+            max-width: 760px;
+            margin: 0 auto;
+            color: #be84ea;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+        }
+
+        .panel {
+            background: rgba(74, 85, 104, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+            padding: 28px;
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 1.35rem;
+            letter-spacing: 0.7px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 20px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #f6f8fc;
+        }
+
+        .field-group input {
+            padding: 12px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .field-group input::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .field-group input:focus {
+            border-color: #7dd3fc;
+            box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.18);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 14px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 13px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.4px;
+        }
+
+        .primary-btn {
+            background: #22c55e;
+            color: #04210f;
+            transition: background 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #16a34a;
+        }
+
+        .secondary-btn {
+            background: #dbe4f5;
+            color: #13243d;
+            transition: background 0.2s;
+        }
+
+        .secondary-btn:hover {
+            background: #bfdbfe;
+        }
+
+        .summary-card {
+            display: grid;
+            gap: 14px;
+        }
+
+        .summary-item {
+            background: rgba(9, 18, 36, 0.4);
+            border-left: 5px solid #7dd3fc;
+            padding: 14px 16px;
+        }
+
+        .summary-item h3 {
+            margin: 0 0 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #dbeafe;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .summary-item p {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .breakdown {
+            margin-top: 20px;
+            background: rgba(9, 18, 36, 0.4);
+            padding: 18px;
+        }
+
+        .breakdown h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .breakdown-row:last-child {
+            border-bottom: none;
+        }
+
+        .note {
+            margin-top: 18px;
+            color: #d9e6ff;
+            line-height: 1.6;
+            font-size: 0.96rem;
+        }
+
+        @media (max-width: 900px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-shell {
+                padding: 30px 14px 40px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="test1.html" class="nav-link">Home</a></li>
+            
+            <!-- DROPDOWN LIST -->
+            <li>
+                <a href="test1.html#about" class="nav-link">About Neon-5 &#9662;</a>
+                <div class="dropdown-content">
+                    <!-- These links connect to your existing <a name="..."> tags -->
+                    <a href="test1.html#about">Vacation Spot</a>
+                    <a href="test1.html#climate">Weather & Atmosphere</a>
+                </div>
+            </li>
+            
+            <li><a href="Audio_Video_Gallery.html" class="nav-link">Gallery</a></li>
+
+            <li><a href="booking page.html" class="nav-link">Booking</a></li>
+            <li><a href="lab 11.html" class="nav-link">Check Your Fitness</a></li>
+        </ul>
+    </nav>
+
+    <main class="page-shell">
+        <section class="hero-block">
+            <h1>Neon-5 Trip Finance Calculator</h1>
+            <p>
+                Plan your journey with confidence. Enter your expected travel costs below to calculate the full trip budget,
+                daily spending estimate, and cost per traveler for your Neon-5 vacation.
+            </p>
+        </section>
+
+        <section class="calculator-layout">
+            <div class="panel">
+                <h2>Enter Your Trip Details</h2>
+                <div class="form-grid">
+                    <div class="field-group">
+                        <label for="travelers">Number of Travelers</label>
+                        <input id="travelers" type="number" min="1" value="2" placeholder="Example: 2">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="days">Trip Duration (Days)</label>
+                        <input id="days" type="number" min="1" value="5" placeholder="Example: 5">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="ticketCost">Space Ticket Cost Per Person</label>
+                        <input id="ticketCost" type="number" min="0" value="1200" placeholder="Example: 1200">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="hotelPerNight">Hotel Cost Per Night</label>
+                        <input id="hotelPerNight" type="number" min="0" value="350" placeholder="Example: 350">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="foodPerDay">Food Cost Per Day</label>
+                        <input id="foodPerDay" type="number" min="0" value="90" placeholder="Example: 90">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="transportCost">Local Transport Cost</label>
+                        <input id="transportCost" type="number" min="0" value="180" placeholder="Example: 180">
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="activitiesCost">Activities and Excursions</label>
+                        <input id="activitiesCost" type="number" min="0" value="500" placeholder="Example: 500">
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="extraCost">Additional Expenses</label>
+                        <input id="extraCost" type="number" min="0" value="150" placeholder="Example: 150">
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button class="primary-btn" id="calculateBtn" type="button">Calculate Budget</button>
+                    <button class="secondary-btn" id="resetBtn" type="button">Reset Values</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Budget Summary</h2>
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <h3>Total Trip Cost</h3>
+                        <p id="totalCost">$0.00</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>Cost Per Traveler</h3>
+                        <p id="perPersonCost">$0.00</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>Average Daily Budget</h3>
+                        <p id="dailyCost">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="breakdown">
+                    <h3>Expense Breakdown</h3>
+                    <div class="breakdown-row"><span>Tickets</span><strong id="ticketsTotal">$0.00</strong></div>
+                    <div class="breakdown-row"><span>Accommodation</span><strong id="hotelTotal">$0.00</strong></div>
+                    <div class="breakdown-row"><span>Meals</span><strong id="foodTotal">$0.00</strong></div>
+                    <div class="breakdown-row"><span>Transport</span><strong id="transportTotal">$0.00</strong></div>
+                    <div class="breakdown-row"><span>Activities</span><strong id="activitiesTotal">$0.00</strong></div>
+                    <div class="breakdown-row"><span>Other Expenses</span><strong id="extrasTotal">$0.00</strong></div>
+                </div>
+
+                <p class="note" id="plannerNote">
+                    Fill in your estimated costs and select Calculate Budget to view your travel finance summary.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const defaultValues = {
+            travelers: 2,
+            days: 5,
+            ticketCost: 1200,
+            hotelPerNight: 350,
+            foodPerDay: 90,
+            transportCost: 180,
+            activitiesCost: 500,
+            extraCost: 150
+        };
+
+        function getNumberValue(id) {
+            const value = parseFloat(document.getElementById(id).value);
+            return Number.isFinite(value) && value >= 0 ? value : 0;
+        }
+
+        function formatCurrency(value) {
+            return "$" + value.toFixed(2);
+        }
+
+        function calculateBudget() {
+            // Read direct values (allowing 0 if user clears the input)
+            const travelers = getNumberValue("travelers");
+            const days = getNumberValue("days");
+            
+            const ticketCost = getNumberValue("ticketCost");
+            const hotelPerNight = getNumberValue("hotelPerNight");
+            const foodPerDay = getNumberValue("foodPerDay");
+            const transportCost = getNumberValue("transportCost");
+            const activitiesCost = getNumberValue("activitiesCost");
+            const extraCost = getNumberValue("extraCost");
+
+            // Calculate Totals 
+            const ticketsTotal = travelers * ticketCost;
+            
+            // Standard travel logic: a 5-day trip is usually 4 nights in a hotel
+            const nights = Math.max(0, days - 1); 
+            const hotelTotal = nights * hotelPerNight;
+            
+            const foodTotal = travelers * days * foodPerDay;
+            
+            const totalCost = ticketsTotal + hotelTotal + foodTotal + transportCost + activitiesCost + extraCost;
+            
+            // Protect against dividing by zero if inputs are empty/0
+            const perPersonCost = travelers > 0 ? (totalCost / travelers) : 0;
+            const dailyCost = days > 0 ? (totalCost / days) : 0;
+
+            // Update DOM
+            document.getElementById("totalCost").textContent = formatCurrency(totalCost);
+            document.getElementById("perPersonCost").textContent = formatCurrency(perPersonCost);
+            document.getElementById("dailyCost").textContent = formatCurrency(dailyCost);
+
+            document.getElementById("ticketsTotal").textContent = formatCurrency(ticketsTotal);
+            document.getElementById("hotelTotal").textContent = formatCurrency(hotelTotal);
+            document.getElementById("foodTotal").textContent = formatCurrency(foodTotal);
+            document.getElementById("transportTotal").textContent = formatCurrency(transportCost);
+            document.getElementById("activitiesTotal").textContent = formatCurrency(activitiesCost);
+            document.getElementById("extrasTotal").textContent = formatCurrency(extraCost);
+
+            // Dynamically update the summary note
+            const displayTravelers = travelers || 0;
+            const displayDays = days || 0;
+            document.getElementById("plannerNote").textContent =
+                "Estimated budget prepared for " + displayTravelers + " traveler(s) over " + displayDays +
+                " day(s). This summary can help you compare package options before booking your Neon-5 trip.";
+        }
+
+        function resetBudget() {
+            Object.keys(defaultValues).forEach(function (id) {
+                document.getElementById(id).value = 0;
+            });
+            calculateBudget();
+        }
+
+        // Calculate only on button clicks
+        document.getElementById("calculateBtn").addEventListener("click", calculateBudget);
+        document.getElementById("resetBtn").addEventListener("click", resetBudget);
+
+        // Run calculation once on page load to fill the initial summary
+        calculateBudget();
+    </script>
+</body>
+</html>

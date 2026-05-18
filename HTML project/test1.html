@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visit Planet Neon-5</title>
+    
+    <style>
+        /* 
+           Navigation, Dropdown & Interaction Requirements*/
+        
+        /* 1. Navigation Bar Container */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            margin: -8px -8px 20px -8px; /* Offsets default body margin */
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Century Gothic', Arial, sans-serif;
+        }
+
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-list > li {
+            position: relative; /* Essential for dropdown positioning */
+        }
+
+        /* 2. Navigation Links */
+        .nav-link {
+            display: block;
+            color: white;
+            padding: 16px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* --- INTERACTION METHODS --- */
+        
+        /* :VISITED */
+        .nav-link:visited { color: rgb(220, 220, 255); }
+
+        /* :HOVER & OPACITY */
+        .nav-link:hover, .dropdown-content a:hover {
+            background-color: rgb(79, 216, 150); 
+            color: black;
+            opacity: 0.85; /* OPACITY REQUIREMENT */
+        }
+
+        /* :FOCUS */
+        .nav-link:focus, .dropdown-content a:focus {
+            outline: 3px solid rgb(220, 155, 14); 
+            background-color: #333;
+            color: white;
+        }
+
+        /* :ACTIVE */
+        .nav-link:active, .dropdown-content a:active {
+            background-color: rgb(203, 29, 75); 
+            color: white;
+            transform: translateY(2px); 
+        }
+
+        /* 3. Dropdown Menu Styles */
+        .dropdown-content {
+            display: none; 
+            position: absolute;
+            background-color: rgba(25, 42, 86, 0.95);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Show dropdown on hover/focus */
+        .nav-list > li:hover .dropdown-content, 
+        .nav-list > li:focus-within .dropdown-content {
+            display: block;
+        }
+
+        .sphere-highlight {
+            z-index: 1;
+            position: relative;
+            padding: 10px 20px;
+            /* Radial gradient creates the 'sphere' look */
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 0, 0.8) 0%, rgba(255, 255, 0, 0) 70%);
+            border-radius: 50%; /* Ensures the background box is circular */
+}
+
+        .info-box {
+            background-color: rgba(128, 128, 128, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 18px 24px;
+            margin: 12px 0 24px 0;
+            width: 78%;
+            box-sizing: border-box;
+        }
+
+        .info-box p,
+        .info-box pre {
+            color: rgb(249, 249, 249);
+            font-family: 'Century Gothic', Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 0 0 14px 0;
+            white-space: pre-wrap;
+        }
+
+        .info-box p:last-child,
+        .info-box pre:last-child {
+            margin-bottom: 0;
+        }
+
+    </style>
+</head>
+<!--body of page-->
+<body style="background-image: url('spacebg.jpg'); background-size: 100% 100%; background-attachment: fixed;">
+
+    <!-- NAVIGATION BAR WITH DROPDOWN -->
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="test1.html" class="nav-link">Home</a></li>
+            
+            <!-- DROPDOWN LIST -->
+            <li>
+                <a href="test1.html#about" class="nav-link">About Neon-5 &#9662;</a>
+                <div class="dropdown-content">
+                    <!-- These links connect to your existing <a name="..."> tags -->
+                    <a href="test1.html#about">Vacation Spot</a>
+                    <a href="test1.html#climate">Weather & Atmosphere</a>
+                </div>
+            </li>
+            
+            <li><a href="Audio_Video_Gallery.html" class="nav-link">Gallery</a></li>
+
+            <li><a href="booking page.html" class="nav-link">Booking</a></li>
+            <li><a href="lab 11.html" class="nav-link">Check Your Fitness</a></li>
+        </ul>
+    </nav>
+
+<!--adding a fix bg img on website-->
+    <h1 style="background-color:cadetblue;">Welcome to Planet Neon-5</h1>
+<!-- ... existing code ... -->
+
+    <br>
+
+    <img src="planets.jpg" alt="Planet Neon-5 landscape view" width="500" height="500">
+    <br>
+    
+    <a name="about"></a>
+    <h2 style="background-color:powderblue;">The Galaxy's Best Vacation Spot</h2>
+    <div class="info-box">
+        <p>Escape the ordinary and discover Neon-5, a premium interstellar destination known for its glowing purple skies, floating island resorts, and unforgettable panoramic views across the crystal rings of the planet.</p>
+        <p>With lighter gravity, every walk feels effortless and every adventure becomes more exciting, whether you are exploring luminous canyons, relaxing in sky-lounges, or enjoying once-in-a-lifetime sunset cruises above the clouds.</p>
+        <p>Neon-5 is designed for travelers seeking comfort, wonder, and a truly futuristic holiday experience, making it the perfect choice for families, explorers, and luxury vacationers alike.</p>
+    </div>
+
+    <br>
+
+    <a  name="climate"></a>
+    <h2 style="background-color:powderblue;" >Weather & Atmosphere</h2>
+    <div class="info-box">
+        <pre>Neon-5 enjoys a bright, warm climate throughout the year, supported by its rare twin-sun system.
+Visitors can expect comfortable daytime temperatures, gentle upper-atmosphere breezes, and clear skies that create ideal conditions for sightseeing, leisure travel, and outdoor excursions.</pre>
+        
+        <h3 style="background-color:rgb(207, 67, 20);">Important Warning:</h3>
+        <p>For your safety and comfort, all visitors are strongly advised to carry high-protection eye wear, hydration packs, and approved travel gear during daytime excursions, as Neon-5 experiences extended daylight hours and elevated solar brightness across many tourist zones.</p>
+        <p>Guests should also follow local guide instructions near floating islands and observation platforms to ensure a safe and enjoyable travel experience at all times.</p>
+    </div>
+
+    <br>
+    
+    <h3 style="background-color:powderblue;">There are plenty of OPTIONS to choose from when YOU TRAVEL WITH US</h3>
+    <p style="color:white;"><b>A few are here : (for further options contact us..)</b><!-- for bold text ---></p>
+    <table style="border-collapse:separate; border-spacing:10px; margin:0 auto;">
+        <tr>
+            <td>
+                <a href="component 1.html"><img style="width:400px;height:200px;" src="p1.png" alt="Travel option 1"></a>
+            </td>
+            <td>
+                <a href="component 1.html"><img style="width:400px;height:200px;" src="p2.png" alt="Travel option 2"></a>
+            </td>
+            <td>
+                <a href="component 1.html"><img style="width:400px;height:200px;" src="p3.png" alt="Travel option 3"></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <a href="component 1.html"><img style="width:400px;height:200px;" src="p4.png" alt="Travel option 4"></a>
+            </td>
+            <td>
+                <a href="component 1.html"><img style="width:400px;height:200px;" src="p5.png" alt="Travel option 5"></a>
+            </td>
+            <td>
+                <a href="component 1.html"><img style="width:400px;height:200px;" src="p6.png" alt="Travel option 6"></a>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <h3 style="background-color:powderblue;">OUR GALAXY MAP(interactive .. so you can feeeeeel the vibeee)</h3>
+
+    <img src="Gemini_Generated_Image_8qk6yl8qk6yl8qk6.png" alt="Interactive galaxy map" width="853" height="540" usemap="#image-map">
+<map name="image-map">
+
+    <area alt="The Lumina System" title="The Lumina System"
+    href="galaxy1.html"
+    coords="279,135,298,130,321,129,341,132,353,144,347,163,329,175,309,184,290,189,270,189,253,185,242,169,253,145"
+    shape="poly">
+
+    <area alt="The Chromatix Expanse" title="The Chromatix Expanse"
+    href="galaxy2.html"
+    coords="145,243,168,245,182,258,179,279,164,289,142,303,118,309,91,309,70,300,74,268,95,250,121,241"
+    shape="poly">
+
+    <area alt="The Obsidian Drift" title="The Obsidian Drift"
+    href="galaxy3.html"
+    coords="305,428,329,427,356,427,370,448,363,463,346,471,331,480,308,489,295,487,276,489,258,482,246,468,255,448,271,435,285,428"
+    shape="poly">
+
+    <area alt="The Grid Sector" title="The Grid Sector"
+    href="galaxy4.html"
+    coords="631,314,623,329,622,349,643,358,667,364,688,355,711,348,728,334,732,311,718,300,694,299,673,300,653,301,645,307"
+    shape="poly">
+
+    <area alt="The Vector Stream" title="The Vector Stream"
+    href="galaxy5.html"
+    coords="740,211,756,207,770,207,785,199,801,189,800,167,790,153,766,143,746,151,718,154,696,163,694,183,698,204,716,207"
+    shape="poly">
+
+    <area alt="The Sovereign Void" title="The Sovereign Void"
+    href="galaxy6.html"
+    coords="563,81,580,77,600,82,615,92,606,112,588,129,567,132,544,136,516,127,516,106,533,83"
+    shape="poly">
+
+</map>
+
+    <br>
+
+    <h3 style="background-color:powderblue;">See how we compare to Mars:</h3>
+    <a style="background-color:powderblue;" href="https://www.nasa.gov"><i>Check NASA Data</i><!-- for itlaics ---></a>
+
+
+    <br>
+    <br>
+
+     
+    <a style="display:inline-block; background:rgba(9, 23, 44, 0.88); color:rgb(220, 155, 14); font-family:'Century Gothic', Arial, sans-serif; font-weight:bold; letter-spacing:0.4px; text-decoration:none; padding:10px 18px; border-radius:999px; border:1px solid rgb(79, 216, 150); box-shadow:0 0 14px rgba(79,216,150,0.25), inset 0 0 10px rgba(255,255,255,0.05);" href="mailto:booking@gmail.com">Email us to book tickets</a>
+    <h6 style="margin-top:10px; color:powderblue; font-family:'Century Gothic', Arial, sans-serif; letter-spacing:0.5px;"><em>©</em><mark style="background:transparent; color:inherit;"> Copyright 2024 Intergalactic Travel Agency</mark></h6>
+
+</body>
+</html>

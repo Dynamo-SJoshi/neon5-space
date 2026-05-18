@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Trip to Planet Neon-5</title>
+    <style>
+        body {
+            background-image: url('spacebg.jpg');
+            background-size: 100% 100%;
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+        }
+
+        table input,
+        table select {
+            max-width: 100%;
+        }
+
+        input[type="submit"],
+        input[type="reset"],
+        button[type="button"] {
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        input[type="submit"]:hover,
+        input[type="reset"]:hover,
+        button[type="button"]:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+                background-size: cover;
+            }
+
+            pre {
+                white-space: pre-wrap;
+                font-size: 28px !important;
+            }
+
+            div[style*="width: 50%"] {
+                width: 100% !important;
+            }
+
+            table {
+                width: 100% !important;
+                font-size: 14px;
+            }
+
+            img {
+                width: 100% !important;
+                max-width: 400px;
+                height: auto !important;
+            }
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9);
+            margin: -20px -20px 20px -20px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Century Gothic', Arial, sans-serif;
+        }
+
+        .nav-list {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-list > li { position: relative; }
+
+        .nav-link {
+            display: block;
+            color: white;
+            padding: 16px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .nav-link:hover, .dropdown-content a:hover {
+            background-color: rgb(79, 216, 150);
+            color: black;
+            opacity: 0.85;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: rgba(25, 42, 86, 0.95);
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-list > li:hover .dropdown-content,
+        .nav-list > li:focus-within .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li><a href="test1.html" class="nav-link">Home</a></li>
+            <li>
+                <a href="test1.html#about" class="nav-link">About Neon-5 &#9662;</a>
+                <div class="dropdown-content">
+                    <a href="test1.html#about">Vacation Spot</a>
+                    <a href="test1.html#climate">Weather & Atmosphere</a>
+                </div>
+            </li>
+            <li><a href="Audio_Video_Gallery.html" class="nav-link">Gallery</a></li>
+            <li><a href="booking page.html" class="nav-link">Booking</a></li>
+            <li><a href="lab 11.html" class="nav-link">Check Your Fitness</a></li>
+        </ul>
+    </nav>
+
+    <pre style="font-family:Century Gothic; color:rgb(220, 155, 14); font-size: 40px; text-align: center;">                                <u> <b> PLANET   NEON-5   BOOKING   FORM </b></u>                           </pre>
+
+    <p style="font-family:Century Gothic; font-size: 20px; color:rgb(79, 216, 150); text-align: center;">
+        Ready for the adventure of a lifetime? Secure your tickets now.
+        <br>
+    </p>
+
+    <br>
+
+    <p style="font-family:Candara; font-size: 19px; color:rgb(203, 29, 75);"><b><u>Why Choose Us?</u></b></p>
+    <div style="background-color:powderblue; padding: 10px; width: 50%;">
+        <ul type="square">
+            <li>Zero-gravity swimming pools</li>
+            <li>Purple sunsets every night</li>
+            <li>Friendly local aliens</li>
+        </ul>
+    </div>
+
+    <p style="font-family:Candara; font-size: 19px; color:rgb(203, 29, 75);"><b><u>Booking Process</u></b></p>
+    <div style="background-color:powderblue; padding: 10px; width: 50%;">
+        <ol type="I">
+            <li>Fill out the form details</li>
+            <li>Upload your Intergalactic ID</li>
+            <li>Receive your ticket via teleportation</li>
+        </ol>
+    </div>
+
+    <p style="font-family:Candara; font-size: 19px; color:rgb(203, 29, 75);"><b><u>Important Terms</u></b></p>
+    <div style="background-color:powderblue; padding: 10px; width: 50%;">
+        <dl>
+            <dt><b>G-Force:</b></dt>
+            <dd>The force of gravity (you will feel less of it here!).</dd>
+            <dt><b>Hyper-Jump:</b></dt>
+            <dd>The method of travel used to reach Neon-5 instantly.</dd>
+        </dl>
+    </div>
+
+    <br>
+
+    <p style="font-family:Candara; font-size: 19px; color:rgb(203, 29, 75);"><b><u>Passenger Details Form</u></b></p>
+
+    <form onsubmit="processBooking(event)" onreset="clearFormAlert()">
+        <table border="1" bordercolor="white" cellspacing="5" cellpadding="10" align="center" style="background-color: powderblue; width: 80%; font-family: Century Gothic;">
+            <tr>
+                <td colspan="2" align="center" style="background-color: rgb(233, 168, 168); color: black;">
+                    <h3>Enter Your Details</h3>
+                </td>
+            </tr>
+            <tr>
+                <td>Full Name:</td>
+                <td><input type="text" name="fullname" placeholder="Enter your name" size="30"></td>
+            </tr>
+            <tr>
+                <td>Secret Code (Password):</td>
+                <td><input type="password" name="secretcode"></td>
+            </tr>
+            <tr>
+                <td>Email Address:</td>
+                <td><input type="email" name="email" placeholder="name@galaxy.com"></td>
+            </tr>
+            <tr>
+                <td>Number of Travelers:</td>
+                <td><input type="number" name="travelers" min="1" max="10"></td>
+            </tr>
+            <tr>
+                <td>Departure Date:</td>
+                <td><input type="date" name="dep_date">
+                  <br>
+                  <small style="color: #203354;">Current Terminal Time: <span id="current-time-display" style="font-weight:bold;"></span></small>
+                </td>
+            </tr>
+            <tr>
+                <td>Choose Spacesuit Color:</td>
+                <td><input type="color" name="suit_color" value="#00ffff"></td>
+            </tr>
+            <tr>
+                <td rowspan="2" valign="top">Preferences:</td>
+                <td>
+                    <b>Travel Class:</b><br>
+                    <input type="radio" name="class" value="economy"> Economy<br>
+                    <input type="radio" name="class" value="business" checked> Business (Recommended)<br>
+                    <input type="radio" name="class" value="first"> First Class
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <b>Extra Add-ons:</b><br>
+                    <input type="checkbox" name="addons" value="food"> Moon Cheese Snacks<br>
+                    <input type="checkbox" name="addons" value="oxygen"> Extra Oxygen Tank<br>
+                    <input type="checkbox" name="addons" value="guide"> Alien Tour Guide
+                </td>
+            </tr>
+            <tr>
+                <td>Destination Zone:</td>
+                <td>
+                    <select name="zone" id="destinationSelect">
+                        <option value="athel">Athel</option>
+                        <option value="fortuna">Fortuna</option>
+                        <option value="cygnus">Cygnus</option>
+                        <option value="athelia">Athelia</option>
+                        <option value="crystalis">Crystalis</option>
+                        <option value="xylos">Xylos</option>
+                    </select>
+                    <br><br>
+                    <button type="button" onclick="randomizeDestination()" style="padding: 6px 12px; background-color: rgb(29, 51, 216); color: white; font-weight: bold; border: none; border-radius: 4px;">Choose For Me!</button>
+                </td>
+            </tr>
+            <tr>
+                <td>Dietary Restrictions:</td>
+                <td>
+                    <input type="checkbox" name="diet" value="none"> No Restrictions<br>
+                    <input type="checkbox" name="diet" value="vegan"> Vegan<br>
+                    <input type="checkbox" name="diet" value="glutenfree"> Gluten Free<br>
+                    <input type="checkbox" name="diet" value="lactose"> Lactose Free<br>
+                </td>
+            </tr>
+            <tr>
+                <td>Upload Passport ID:</td>
+                <td><input type="file" name="passport_img"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center" style="background-color: rgb(240, 187, 196);">
+                    <input type="submit" value="Book Ticket" style="padding: 10px 20px; font-weight: bold;">
+                    <input type="reset" value="Clear Form" style="padding: 10px 20px;">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <br>
+
+    <div style="text-align: center;">
+        <p style="font-family:Candara; font-size: 19px; color:rgb(203, 29, 75);"><b><u>See you soon!</u></b></p>
+        <img src="planets.jpg" alt="View of Planet Neon-5" width="400" height="250" style="border: 5px solid powderblue;">
+    </div>
+
+    <br>
+    
+    <a name="contact"></a>
+    <br>
+    <a style="display:inline-block; background:rgba(9, 23, 44, 0.88); color:rgb(220, 155, 14); font-family:'Century Gothic', Arial, sans-serif; font-weight:bold; letter-spacing:0.4px; text-decoration:none; padding:10px 18px; border-radius:999px; border:1px solid rgb(79, 216, 150); box-shadow:0 0 14px rgba(79,216,150,0.25), inset 0 0 10px rgba(255,255,255,0.05);" href="mailto:booking@neon5.com">Email us to book tickets</a>
+    <h6 style="margin-top:10px; color:powderblue; font-family:'Century Gothic', Arial, sans-serif; letter-spacing:0.5px;"><small>&copy; Copyright 2024 Intergalactic Travel Agency</small></h6>
+    
+    <script>
+        // --- RANDOMIZER FUNCTION ---
+        function randomizeDestination() {
+            const selectMenu = document.getElementById('destinationSelect');
+            
+            // Generate a random number between 0 and 5 
+            // (Because JavaScript arrays and option lists start counting at 0)
+            const randomNumber = Math.floor(Math.random() * 6);
+            
+            // Set the dropdown to that randomly selected index
+            selectMenu.selectedIndex = randomNumber;
+        }
+
+        async function processBooking(event) {
+                event.preventDefault(); 
+                const form = event.target;
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch('http://localhost:3000/api/book', {
+                        method: 'POST',
+                        body: formData
+                    });
+               
+                    if (response.ok) {
+                        const result = await response.json();
+                        alert("Success! " + result.message);
+                        form.reset();
+                    } else {
+                        alert("Transmission failed. Please check the server.");
+                    }
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("Could not connect to the Intergalactic Server.");
+                }
+        }
+
+        function clearFormAlert() {
+            alert("Form data wiped. Awaiting new passenger inputs.");
+        }
+
+        function updateTerminalTime() {
+            const now = new Date();
+            const dateString = now.toLocaleDateString();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('current-time-display').innerHTML = dateString + " | " + timeString;
+        }
+
+        setInterval(updateTerminalTime, 1000);
+        updateTerminalTime();
+    </script>
+</body>
+</html>
