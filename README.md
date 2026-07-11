@@ -1,5 +1,6 @@
 # Neon-5 Space Travel Booking System
 
+Live hosted => https://dynamo-sjoshi.github.io/neon5-space/HTML%20project/test1.html
 This project is a small space-travel booking site with:
 
 - static HTML pages for the frontend
